@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Winter Gaming - لوحة التحكم الإدارية">
+  <meta name="theme-color" content="#0a0f1a">
+  <title>Winter Gaming | لوحة التحكم</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Login Screen -->
+  <div class="modal-overlay" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" style="display: flex;">
+    <div class="modal" style="max-width: 420px;">
+      <div class="modal-body" style="text-align: center; padding: var(--space-xl);">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple)); border-radius: var(--radius-xl); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 2.5rem;">❄️</div>
+        <h2 class="modal-title" id="login-title" style="margin-bottom: var(--space-xs);">لوحة تحكم Winter Gaming</h2>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-xl);">أدخل بيانات الدخول للوصول للوحة التحكم</p>
+
+        <form id="admin-login-form" novalidate>
+          <div class="form-group" style="text-align: right;">
+            <label class="form-label" for="admin_email">البريد الإلكتروني <span class="required">*</span></label>
+            <input type="email" id="admin_email" name="email" class="form-input" required placeholder="ofadel805@gmail.com" autocomplete="email">
+            <div class="form-error"></div>
+          </div>
+          <div class="form-group" style="text-align: right;">
+            <label class="form-label" for="admin_password">كلمة المرور <span class="required">*</span></label>
+            <input type="password" id="admin_password" name="password" class="form-input" required placeholder="••••••••" autocomplete="current-password">
+            <div class="form-error"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: var(--space-lg);">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            دخول
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Layout (Hidden until authenticated) -->
+  <div class="admin-layout" id="admin-layout" style="display: none;">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar" role="navigation" aria-label="القائمة الجانبية">
+      <div class="admin-logo">
+        <a href="#" class="logo">
+          <span class="logo-icon">❄️</span>
+          <span class="logo-text">Winter Gaming</span>
+        </a>
+        <p style="font-size: 0.75rem; color: var(--text-muted); margin-top: var(--space-sm);">لوحة التحكم v1.0</p>
+      </div>
+
+      <nav class="admin-nav" aria-label="تنقل لوحة التحكم">
+        <a href="#" class="admin-nav-link active" data-section="dashboard">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+          لوحة التحكم
+        </a>
+        <a href="#" class="admin-nav-link" data-section="videos">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          إدارة الفيديوهات
+        </a>
+        <a href="#" class="admin-nav-link" data-section="products">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+          إدارة المنتجات
+        </a>
+        <a href="#" class="admin-nav-link" data-section="orders">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 01-8 0"/></svg>
+          الطلبات
+        </a>
+        <a href="#" class="admin-nav-link" data-section="donations">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s8-9 8-9"/><path d="M12 21s-8-9-8-9"/><path d="M12 21v-8"/><path d="M12 13v8"/></svg>
+          التبرعات
+        </a>
+        <a href="#" class="admin-nav-link" data-section="settings">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.82 1.82l-.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-.33 1.82V15a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+          الإعدادات
+        </a>
+      </nav>
+
+      <div class="admin-user">
+        <div class="admin-user-avatar" id="admin-avatar">أ</div>
+        <div class="admin-user-info">
+          <div class="admin-user-name" id="admin-user-name">جاري التحميل...</div>
+          <div class="admin-user-role" id="admin-user-role">مدير</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="admin-logout" style="padding: var(--space-xs);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></button>
+      </div>
+    </aside>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button class="btn btn-ghost btn-icon admin-sidebar-toggle" id="admin-sidebar-toggle" aria-label="فتح القائمة" style="display:none; position:fixed; top:1rem; right:1rem; z-index:301;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+    </button>
+
+    <!-- Main Content -->
+    <main class="admin-main" role="main">
+      <!-- Header -->
+      <header class="admin-header">
+        <h1 class="admin-title" id="admin-page-title">لوحة التحكم</h1>
+        <div class="header-actions">
+          <button class="btn btn-primary" onclick="Admin.openContentModal('video')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            إضافة
+          </button>
+        </div>
+      </header>
+
+      <!-- Stats Cards -->
+      <div class="admin-stats">
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple));">🎬</div>
+          <div>
+            <div class="admin-stat-value" id="stat-videos">0</div>
+            <div class="admin-stat-label">إجمالي الفيديوهات</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background: linear-gradient(135deg, var(--accent-tertiary), #ff9f43);">📦</div>
+          <div>
+            <div class="admin-stat-value" id="stat-products">0</div>
+            <div class="admin-stat-label">إجمالي المنتجات</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background: linear-gradient(135deg, var(--warning), var(--accent-tertiary));">📋</div>
+          <div>
+            <div class="admin-stat-value" id="stat-orders">0</div>
+            <div class="admin-stat-label">طلبات معلقة</div>
+          </div>
+        </div>
+        <div class="admin-stat-card">
+          <div class="admin-stat-icon" style="background: linear-gradient(135deg, var(--success), #00cc6a);">💰</div>
+          <div>
+            <div class="admin-stat-value" id="stat-revenue">0 ج.م</div>
+            <div class="admin-stat-label">إيرادات هذا الشهر</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dashboard Section -->
+      <section class="admin-section" id="admin-dashboard">
+        <div class="grid grid-2" style="margin-bottom: var(--space-xl);">
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-family: var(--font-display);">إجراءات سريعة</h3>
+            </div>
+            <div class="card-body" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--space-md);">
+              <button class="btn btn-primary" onclick="Admin.openContentModal('video')" style="justify-content: center; padding: var(--space-lg);">
+                <svg class="icon" style="font-size: 1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                <span>إضافة فيديو</span>
+              </button>
+              <button class="btn btn-secondary" onclick="Admin.openContentModal('product')" style="justify-content: center; padding: var(--space-lg);">
+                <svg class="icon" style="font-size: 1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+                <span>إضافة منتج</span>
+              </button>
+              <button class="btn btn-accent" onclick="Admin.switchSection('orders')" style="justify-content: center; padding: var(--space-lg);">
+                <svg class="icon" style="font-size: 1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+                <span>عرض الطلبات</span>
+              </button>
+              <button class="btn btn-success" onclick="Admin.switchSection('donations')" style="justify-content: center; padding: var(--space-lg);">
+                <svg class="icon" style="font-size: 1.5rem;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s8-9 8-9"/><path d="M12 21s-8-9-8-9"/></svg>
+                <span>التبرعات</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <h3 style="font-family: var(--font-display);">معلومات النظام</h3>
+            </div>
+            <div class="card-body">
+              <div style="display: grid; gap: var(--space-sm); font-size: 0.875rem;">
+                <div style="display: flex; justify-content: space-between; padding: var(--space-sm) 0; border-bottom: 1px solid var(--border-primary);"><span style="color: var(--text-secondary);">إصدار المنصة</span><span style="font-weight: 600;">1.0.0</span></div>
+                <div style="display: flex; justify-content: space-between; padding: var(--space-sm) 0; border-bottom: 1px solid var(--border-primary);"><span style="color: var(--text-secondary);">آخر تحديث للمحتوى</span><span style="font-weight: 600;" id="last-content-update">-</span></div>
+                <div style="display: flex; justify-content: space-between; padding: var(--space-sm) 0; border-bottom: 1px solid var(--border-primary);"><span style="color: var(--text-secondary);">حالة API</span><span style="font-weight: 600; color: var(--success);" id="api-status">متصل</span></div>
+                <div style="display: flex; justify-content: space-between; padding: var(--space-sm) 0;"><span style="color: var(--text-secondary);">بيئة التشغيل</span><span style="font-weight: 600;">Netlify</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent Activity -->
+        <div class="card">
+          <div class="card-header">
+            <div class="flex-between">
+              <h3 style="font-family: var(--font-display);">آخر النشاطات</h3>
+              <a href="#" class="btn btn-ghost btn-sm" onclick="Admin.switchSection('orders')">عرض الكل</a>
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="table-container">
+              <table class="table">
+                <thead>
+                  <tr>
+                    <th>النوع</th>
+                    <th>التفاصيل</th>
+                    <th>المبلغ</th>
+                    <th>الحالة</th>
+                    <th>التاريخ</th>
+                  </tr>
+                </thead>
+                <tbody id="recent-activity-body">
+                  <tr><td colspan="5" class="text-center"><span class="spinner"></span> جاري التحميل...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Videos Section -->
+      <section class="admin-section" id="admin-videos" style="display: none;">
+        <div class="admin-header">
+          <h1 class="admin-title">إدارة الفيديوهات</h1>
+          <button class="btn btn-primary" onclick="Admin.openContentModal('video')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            إضافة فيديو جديد
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>العنوان</th>
+                  <th>المنصة</th>
+                  <th>اللعبة</th>
+                  <th>التاريخ</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="videos-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Products Section -->
+      <section class="admin-section" id="admin-products" style="display: none;">
+        <div class="admin-header">
+          <h1 class="admin-title">إدارة المنتجات</h1>
+          <button class="btn btn-primary" onclick="Admin.openContentModal('product')">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            إضافة منتج جديد
+          </button>
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>المعرف</th>
+                  <th>اللعبة</th>
+                  <th>العنوان</th>
+                  <th>الوصف</th>
+                  <th>السعر</th>
+                  <th>شارة</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="products-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Orders Section -->
+      <section class="admin-section" id="admin-orders" style="display: none;">
+        <div class="admin-header">
+          <h1 class="admin-title">إدارة الطلبات</h1>
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>رقم الطلب</th>
+                  <th>العميل</th>
+                  <th>المنتج</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>الدفع</th>
+                  <th>التاريخ</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Donations Section -->
+      <section class="admin-section" id="admin-donations" style="display: none;">
+        <div class="admin-header">
+          <h1 class="admin-title">التبرعات</h1>
+        </div>
+        <div class="card">
+          <div class="table-container">
+            <table class="table">
+              <thead>
+                <tr>
+                  <th>المعرف</th>
+                  <th>المتبرع</th>
+                  <th>المبلغ</th>
+                  <th>الحالة</th>
+                  <th>الدفع</th>
+                  <th>التاريخ</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="donations-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- Settings Section -->
+      <section class="admin-section" id="admin-settings" style="display: none;">
+        <div class="admin-header">
+          <h1 class="admin-title">إعدادات الموقع</h1>
+        </div>
+        <div class="card">
+          <form id="settings-form" class="admin-content-form" data-content-type="settings" novalidate>
+            <!-- Loaded by Admin.loadSettingsForm() -->
+          </form>
+          <div class="modal-footer">
+            <button type="submit" form="settings-form" class="btn btn-primary">حفظ التغييرات</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

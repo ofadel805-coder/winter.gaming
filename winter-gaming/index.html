@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Winter Gaming - منصتك الموثوقة لشحن الألعاب والبطاقات الرقمية. PUBG UC، Free Fire Diamonds، COD CP، Roblox Robux، بطاقات Steam/PS/Xbox/Google Play/Apple. دفع فودافون كاش، فوري، إنستاباي، باي بال، فيزا.">
+  <meta name="theme-color" content="#0a0f1a">
+  <meta property="og:title" content="Winter Gaming | شحن ألعاب وبطاقات رقمية">
+  <meta property="og:description" content="منصتك الموثوقة لشحن PUBG، Free Fire، COD، Roblox وبطاقات الهدايا. دفع آمن وسريع.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/og-image.jpg">
+  <title>Winter Gaming | شحن ألعاب وبطاقات رقمية موثوقة</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=Orbitron:wght@400;500;700;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>❄️</text></svg>">
+</head>
+<body>
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <!-- Header -->
+  <header class="header" role="banner">
+    <div class="container header-inner">
+      <!-- Logo -->
+      <a href="#" class="logo" aria-label="Winter Gaming - الرئيسية">
+        <span class="logo-icon">❄️</span>
+        <span class="logo-text">Winter Gaming</span>
+      </a>
+
+      <!-- Navigation -->
+      <nav class="nav" role="navigation" aria-label="التنقل الرئيسي">
+        <button class="mobile-menu-btn" id="mobile-menu-btn" aria-label="فتح القائمة" aria-expanded="false" aria-controls="nav-menu">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+
+        <ul class="nav-list" id="nav-menu">
+          <li><a href="#home" class="nav-link active" data-section="home"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>الرئيسية</a></li>
+          <li><a href="#topup" class="nav-link" data-section="topup"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>خدمات الشحن</a></li>
+          <li><a href="#content" class="nav-link" data-section="content"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>محتوانا</a></li>
+          <li><a href="#social" class="nav-link" data-section="social"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>مجتمعنا</a></li>
+          <li><a href="#donate" class="nav-link" data-section="donate"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s8-9 8-9"/><path d="M12 21s-8-9-8-9"/><path d="M12 21v-8"/><path d="M12 13v8"/></svg>دعمنا</a></li>
+        </ul>
+      </nav>
+
+      <!-- Header Actions -->
+      <div class="header-actions">
+        <a href="admin.html" class="btn btn-ghost btn-sm" style="display:none" id="admin-link">لوحة التحكم</a>
+        
+        <!-- User Account Dropdown (shown when logged in) -->
+        <div class="user-menu" id="user-menu" style="display: none;">
+          <button class="btn btn-ghost btn-sm user-menu-btn" id="user-menu-btn" aria-label="حسابي" aria-expanded="false" aria-controls="user-dropdown">
+            <span class="user-avatar" id="user-avatar">م</span>
+            <span class="user-name" id="user-name">حسابي</span>
+            <svg class="chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="user-dropdown" id="user-dropdown" role="menu">
+            <div class="user-dropdown-header">
+              <span class="user-avatar-lg" id="user-avatar-lg">م</span>
+              <div>
+                <span class="user-name-lg" id="user-name-lg">اسم المستخدم</span>
+                <span class="user-email-lg" id="user-email-lg">email@example.com</span>
+              </div>
+            </div>
+            <div class="user-dropdown-divider"></div>
+            <a href="#orders" class="user-dropdown-item" role="menuitem" id="my-orders-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+              طلباتي
+            </a>
+            <a href="#profile" class="user-dropdown-item" role="menuitem" id="my-profile-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/></svg>
+              ملفي الشخصي
+            </a>
+            <a href="#settings" class="user-dropdown-item" role="menuitem" id="my-settings-link">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-2 2 2 2 0 01-2-2v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83 0 2 2 0 010-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 01-2-2 2 2 0 012-2h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 010-2.83 2 2 0 012.83 0l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 012-2 2 2 0 012 2v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 0 2 2 0 010 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 012 2 2 2 0 01-2 2h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+              الإعدادات
+            </a>
+            <div class="user-dropdown-divider"></div>
+            <button class="user-dropdown-item logout-btn" role="menuitem" id="logout-btn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+              تسجيل الخروج
+            </button>
+          </div>
+        </div>
+
+        <!-- Login/Register Buttons (shown when not logged in) -->
+        <div class="auth-buttons" id="auth-buttons">
+          <button class="btn btn-ghost btn-sm" id="login-btn">تسجيل الدخول</button>
+          <button class="btn btn-primary btn-sm" id="register-btn">إنشاء حساب</button>
+        </div>
+        
+        <a href="#topup" class="btn btn-primary btn-sm">شحن الآن</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true"></div>
+
+      <div class="container">
+        <div class="hero-content reveal">
+          <div class="hero-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+            موثوق من أكثر من 50,000 لاعب
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            منصتك الموثوقة لـ
+            <br>
+            <span class="highlight">شحن الألعاب</span>
+            <br>
+            والبطاقات الرقمية
+          </h1>
+
+          <p class="hero-subtitle">
+            شحن فوري وآمن لـ PUBG، Free Fire، Call of Duty، Roblox وبطاقات Steam، PlayStation، Xbox، Google Play، Apple. دعم فودافون كاش، فوري، إنستاباي، باي بال، فيزا/ماستركارد.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#topup" class="btn btn-primary btn-lg">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></svg>
+              ابدأ الشحن الآن
+            </a>
+            <a href="#content" class="btn btn-secondary btn-lg">شاهد محتوانا</a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <div class="stat-value" data-count="50000">0</div>
+              <div class="stat-label">عميل سعيد</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="120000">0</div>
+              <div class="stat-label">طلب مكتمل</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="24">0</div>
+              <div class="stat-label">ساعة دعم يومي</div>
+            </div>
+            <div class="stat-item">
+              <div class="stat-value" data-count="99.9">0</div>
+              <div class="stat-label">% نجاح العمليات</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating Cards -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="floating-card" style="--game-color: #f05a22;">
+            <div class="floating-card-icon">🎮</div>
+            <div class="floating-card-content">
+              <span class="floating-card-label">PUBG Mobile</span>
+              <span class="floating-card-value">60 - 6000 UC</span>
+            </div>
+          </div>
+          <div class="floating-card" style="--game-color: #ff6b35;">
+            <div class="floating-card-icon">💎</div>
+            <div class="floating-card-content">
+              <span class="floating-card-label">Free Fire</span>
+              <span class="floating-card-value">100 - 5000 جواهر</span>
+            </div>
+          </div>
+          <div class="floating-card" style="--game-color: #1b2838;">
+            <div class="floating-card-icon">💳</div>
+            <div class="floating-card-content">
+              <span class="floating-card-label">بطاقات هدايا</span>
+              <span class="floating-card-value">$10 - $100</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Top-up Services Section -->
+    <section class="section" id="topup" aria-labelledby="topup-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-tag">خدماتنا</span>
+          <h2 class="section-title" id="topup-title">خدمات الشحن المتاحة</h2>
+          <p class="section-subtitle">أسعار تنافسية، تسليم فوري، ضمان 100% على كل عملية</p>
+        </header>
+
+        <div class="services-grid">
+          <!-- PUBG -->
+          <article class="service-card reveal" style="--service-color: #f05a22;">
+            <div class="service-icon" style="background: linear-gradient(135deg, #f05a22, #ff6b35);">🎮</div>
+            <h3 class="service-title">PUBG Mobile UC</h3>
+            <p class="service-desc">شحن UC للعبة ببجي موبايل بأسعار تبدأ من 35 جنيه لـ 60 UC. جميع المناطق مدعومة.</p>
+            <ul class="service-features">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 60 UC - 35 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 325 UC - 165 ج.م <span class="badge badge-primary" style="font-size:0.6rem">الأكثر طلباً</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 660 UC - 320 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 1800 UC - 850 ج.م</li>
+            </ul>
+            <a href="#topup" class="btn btn-primary service-btn" data-game="pubg">شحن PUBG الآن</a>
+          </article>
+
+          <!-- Free Fire -->
+          <article class="service-card reveal" style="--service-color: #ff6b35;">
+            <div class="service-icon" style="background: linear-gradient(135deg, #ff6b35, #ff9f43);">💎</div>
+            <h3 class="service-title">Free Fire Diamonds</h3>
+            <p class="service-desc">جواهر فري فاير فورية وآمنة. أسعار من 25 جنيه لـ 100 جوهرة. يدعم جميع السيرفرات.</p>
+            <ul class="service-features">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 100 جوهرة - 25 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 310 جوهرة - 70 ج.م <span class="badge badge-primary" style="font-size:0.6rem">الأكثر طلباً</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 520 جوهرة - 115 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 1060 جوهرة - 225 ج.م</li>
+            </ul>
+            <a href="#topup" class="btn btn-primary service-btn" data-game="freefire">شحن Free Fire الآن</a>
+          </article>
+
+          <!-- COD Mobile -->
+          <article class="service-card reveal" style="--service-color: #e84545;">
+            <div class="service-icon" style="background: linear-gradient(135deg, #e84545, #ff6b35);">🔫</div>
+            <h3 class="service-title">Call of Duty Mobile CP</h3>
+            <p class="service-desc">نقاط COD Points لعملاق التصويب. تفعيل فوري لجميع الباقات والباتل باس.</p>
+            <ul class="service-features">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 80 CP - 30 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 400 CP - 140 ج.م <span class="badge badge-primary" style="font-size:0.6rem">الأكثر طلباً</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 800 CP - 270 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 2000 CP - 650 ج.م</li>
+            </ul>
+            <a href="#topup" class="btn btn-primary service-btn" data-game="cod">شحن COD الآن</a>
+          </article>
+
+          <!-- Roblox -->
+          <article class="service-card reveal" style="--service-color: #00a2ff;">
+            <div class="service-icon" style="background: linear-gradient(135deg, #00a2ff, #00d4ff);">🧱</div>
+            <h3 class="service-title">Roblox Robux</h3>
+            <p class="service-desc">روبوكس رسمية لحسابك. آمنة 100%، لا تحتاج كلمة مرور، فقط يوزر نيم.</p>
+            <ul class="service-features">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 400 روبوكس - 45 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 800 روبوكس - 85 ج.م <span class="badge badge-primary" style="font-size:0.6rem">الأكثر طلباً</span></li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 1700 روبوكس - 170 ج.م</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> 4500 روبوكس - 420 ج.م</li>
+            </ul>
+            <a href="#topup" class="btn btn-primary service-btn" data-game="roblox">شحن Roblox الآن</a>
+          </article>
+
+          <!-- Gift Cards -->
+          <article class="service-card reveal" style="--service-color: #a855f7;">
+            <div class="service-icon" style="background: linear-gradient(135deg, #a855f7, #d946ef);">🎁</div>
+            <h3 class="service-title">بطاقات هدايا رقمية</h3>
+            <p class="service-desc">بطاقات Steam، PlayStation، Xbox، Google Play، Apple. كود فوري على الإيميل/الواتساب.</p>
+            <ul class="service-features">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Steam Wallet: $20 - $100</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> PlayStation Store: $25 - $100</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Xbox Gift Card: $25 - $100</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> Google Play / Apple: $10 - $100</li>
+            </ul>
+            <a href="#topup" class="btn btn-primary service-btn" data-game="giftcards">عرض البطاقات</a>
+          </article>
+
+          <!-- Payment Methods -->
+          <article class="service-card reveal" style="--service-color: #00ff88;">
+            <div class="service-icon" style="background: linear-gradient(135deg, #00ff88, #00d4ff);">💳</div>
+            <h3 class="service-title">طرق دفع متنوعة</h3>
+            <p class="service-desc">ادفع بطريقتك المفضلة. جميع الطرق آمنة ومشفرة. لا نحتفظ ببيانات بطاقاتك.</p>
+            <ul class="service-features">
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> فودافون كاش / فوري / إنستاباي</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> باي بال (PayPal)</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> فيزا / ماستركارد (آمن)</li>
+              <li><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg> تحويل بنكي مباشر</li>
+            </ul>
+            <a href="#donate" class="btn btn-secondary service-btn">طرق الدفع</a>
+          </article>
+        </div>
+
+        <div class="text-center reveal" style="margin-top: var(--space-xl);">
+          <a href="#topup" class="btn btn-primary btn-lg">عرض جميع المنتجات والأسعار</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Content Section -->
+    <section class="section" id="content" aria-labelledby="content-title" style="background: var(--bg-secondary);">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-tag">محتوانا</span>
+          <h2 class="section-title" id="content-title">أحدث الفيديوهات والنصائح</h2>
+          <p class="section-subtitle">تابعنا على يوتيوب، تيك توك، وانستغرام لأفضل النصائح، المراجعات، والأكواد المجانية</p>
+        </header>
+
+        <!-- Platform Tabs -->
+        <div class="content-tabs reveal">
+          <button class="tab-btn active" data-tab="all"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/></svg> الكل</button>
+          <button class="tab-btn" data-tab="youtube"><span class="platform-youtube" style="width:18px;height:18px;font-size:10px;padding:0">▶️</span> يوتيوب</button>
+          <button class="tab-btn" data-tab="tiktok"><span class="platform-tiktok" style="width:18px;height:18px;font-size:10px;padding:0">🎵</span> تيك توك</button>
+          <button class="tab-btn" data-tab="instagram"><span class="platform-instagram" style="width:18px;height:18px;font-size:10px;padding:0">📷</span> انستغرام</button>
+        </div>
+
+        <!-- Videos Grid -->
+        <div class="video-grid" id="videos-grid" role="list">
+          <!-- Populated by JS -->
+        </div>
+
+        <div class="text-center reveal" style="margin-top: var(--space-xl);">
+          <a href="#" class="btn btn-secondary btn-lg" id="load-more-btn">تحميل المزيد</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Social / Community Section -->
+    <section class="section" id="social" aria-labelledby="social-title">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-tag">مجتمعنا</span>
+          <h2 class="section-title" id="social-title">انضم لعائلة Winter Gaming</h2>
+          <p class="section-subtitle">تواصل مع آلاف اللاعبين، احصل على دعم فوري، وشارك في المسابقات والهدايا الحصرية</p>
+        </header>
+
+        <div class="social-section reveal">
+          <!-- Discord -->
+          <div class="social-grid">
+            <a href="https://discord.com/invite/3PD8UGx4Ak" target="_blank" rel="noopener" class="social-card discord-card" id="discord-link" style="--social-color: #5865f2; --social-bg: #5865f2;">
+              <div class="social-icon">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.442.778-.693 1.206a17.2 17.2 0 00-5.313 0 12.57 12.57 0 00-.694-1.206.077.077 0 00-.079-.037A19.736 19.736 0 003.675 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 00.031.057 19.9 19.9 0 005.992 3.03.077.077 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-6.504.077.077 0 01.013-.123 10.2 10.2 0 01.912-.667.076.076 0 01.079.037c.672.607 1.676.91 2.53.91s1.858-.303 2.53-.91a.077.077 0 01.079-.037c.646.36 1.412.667 2.193.667a10.8 10.8 0 001.054-.89.07.07 0 00-.033-.12 10.8 10.8 0 00.054-.976.077.077 0 01.014-.124c1.183-1.536 2.097-3.516 2.719-5.843a.066.066 0 00-.031-.056 18.84 18.84 0 00.108-.564.07.07 0 00-.032-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.419-2.157 2.419z"/></svg>
+              </div>
+              <div class="social-info">
+                <h3 class="social-name">سيرفر ديسكورد الرسمي</h3>
+                <p class="social-desc">دعم فني 24/7، مجتمع لاعبين نشط، مسابقات وجوائز أسبوعية، إعلانات العروض أولاً بأول</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- TikTok -->
+            <a href="https://www.tiktok.com/@winter_gaming0" target="_blank" rel="noopener" class="social-card" id="tiktok-link" style="--social-color: #25f4ee; --social-bg: linear-gradient(45deg, #25f4ee, #fe2c55);">
+              <div class="social-icon" style="background: linear-gradient(45deg, #25f4ee, #fe2c55);">🎵</div>
+              <div class="social-info">
+                <h3 class="social-name">تيك توك</h3>
+                <p class="social-desc">نصائح سريعة، مراجعات 60 ثانية، أكواد مجانية، لايفات شحن مباشرة</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://www.instagram.com/winter_gaming0?psln=ZGJmN3dranNhbzI4" target="_blank" rel="noopener" class="social-card" id="instagram-link" style="--social-color: #f09433; --social-bg: linear-gradient(45deg, #f09433, #e6683c, #dc2743);">
+              <div class="social-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743);">📷</div>
+              <div class="social-info">
+                <h3 class="social-name">انستغرام</h3>
+                <p class="social-desc">قصص يومية، نتائج السحوبات، لقطات من العمليات، نصائح بالصور</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- YouTube -->
+            <a href="https://www.youtube.com/@winter_gaming0" target="_blank" rel="noopener" class="social-card" id="youtube-link" style="--social-color: #ff0000; --social-bg: #ff0000;">
+              <div class="social-icon" style="background: #ff0000;">▶️</div>
+              <div class="social-info">
+                <h3 class="social-name">يوتيوب</h3>
+                <p class="social-desc">شروحات مفصلة، مراجعات تحديثات، أدلة المبتدئين، أفضل الإعدادات</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Kick -->
+            <a href="https://kick.com/wintergaming0" target="_blank" rel="noopener" class="social-card" id="kick-link" style="--social-color: #53fc18; --social-bg: #53fc18;">
+              <div class="social-icon" style="background: #53fc18;">🟢</div>
+              <div class="social-info">
+                <h3 class="social-name">منصة كيك (Kick)</h3>
+                <p class="social-desc">بثوث مباشرة للألعاب، تفاعل فوري، سحوبات حصرية للمتابعين</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- WhatsApp Channel -->
+            <a href="https://www.whatsapp.com/channel/0029VbDgfinLSmbWKSHB8x3K" target="_blank" rel="noopener" class="social-card" id="whatsapp-link" style="--social-color: #25D366; --social-bg: #25D366;">
+              <div class="social-icon" style="background: #25D366;">💬</div>
+              <div class="social-info">
+                <h3 class="social-name">قناة الواتساب</h3>
+                <p class="social-desc">تنبيهات فورية للعروض، أكواد مجانية، حالة الطلبات، أخبار المنصة</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+
+            <!-- Donation Page -->
+            <a href="https://tikalert-eg.com/WinterGaming" target="_blank" rel="noopener" class="social-card" id="donation-link" style="--social-color: #ff6b35; --social-bg: linear-gradient(135deg, #ff6b35, #ff9f43);">
+              <div class="social-icon" style="background: linear-gradient(135deg, #ff6b35, #ff9f43);">❤️</div>
+              <div class="social-info">
+                <h3 class="social-name">صفحة الدعم المادي</h3>
+                <p class="social-desc">ادعم المنصة لتحصل على ميزات حصرية، شارات مميزة، وأولوية في الدعم</p>
+              </div>
+              <svg class="social-arrow" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Donation Section -->
+    <section class="section" id="donate" aria-labelledby="donate-title" style="background: var(--bg-secondary);">
+      <div class="container">
+        <header class="section-header reveal">
+          <span class="section-tag">ادعمنا</span>
+          <h2 class="section-title" id="donate-title">دعمكم يستمر بنا</h2>
+          <p class="section-subtitle">تبرعك يساعدنا في تحسين المنصة، إضافة ألعاب جديدة، وتقديم عروض أفضل. كل جنيه يصنع فرقاً ❤️</p>
+        </header>
+
+        <form id="donate-form" class="donate-section reveal" novalidate>
+          <!-- Amount Options -->
+          <fieldset>
+            <legend class="form-label">اختر المبلغ <span class="required">*</span></legend>
+            <div class="donate-options">
+              <label class="donate-option-label">
+                <input type="radio" name="donate_amount" value="10" class="donate-option-input">
+                <span class="donate-option-icon">☕</span>
+                <span class="donate-option-amount">10 ج.م</span>
+                <span class="donate-option-desc">كوب قهوة</span>
+              </label>
+              <label class="donate-option-label">
+                <input type="radio" name="donate_amount" value="25" class="donate-option-input">
+                <span class="donate-option-icon">🍕</span>
+                <span class="donate-option-amount">25 ج.م</span>
+                <span class="donate-option-desc">وجبة خفيفة</span>
+              </label>
+              <label class="donate-option-label">
+                <input type="radio" name="donate_amount" value="50" class="donate-option-input" checked>
+                <span class="donate-option-icon">🎮</span>
+                <span class="donate-option-amount">50 ج.م</span>
+                <span class="donate-option-desc">دعم مميز</span>
+              </label>
+              <label class="donate-option-label">
+                <input type="radio" name="donate_amount" value="100" class="donate-option-input">
+                <span class="donate-option-icon">💎</span>
+                <span class="donate-option-amount">100 ج.م</span>
+                <span class="donate-option-desc">داعم VIP</span>
+              </label>
+              <label class="donate-option-label">
+                <input type="radio" name="donate_amount" value="custom" class="donate-option-input">
+                <span class="donate-option-icon">✏️</span>
+                <span class="donate-option-amount">مخصص</span>
+                <span class="donate-option-desc">مبلغ آخر</span>
+              </label>
+            </div>
+
+            <!-- Custom Amount -->
+            <div class="donate-custom" id="donate-custom-amount" style="display:none;">
+              <div class="form-group">
+                <label class="form-label" for="custom_amount">المبلغ المخصص (ج.م) <span class="required">*</span></label>
+                <input type="number" id="custom_amount" name="custom_amount" class="form-input" min="5" max="10000" step="5" placeholder="مثال: 75">
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- Payment Method -->
+          <fieldset style="margin-top: var(--space-xl);">
+            <legend class="form-label">طريقة الدفع <span class="required">*</span></legend>
+            <div class="payment-methods">
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="vodafone_cash" class="payment-method-input" checked>
+                <span class="payment-method-icon" style="color:#e81f2d">📱</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">فودافون كاش</span>
+                  <span class="payment-method-desc">تحويل فوري من تطبيق فودافون كاش</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="instapay" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#007bff">⚡</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">إنستاباي</span>
+                  <span class="payment-method-desc">تحويل بنكي فوري عبر إنستاباي</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="fawry" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#ff6b00">🏪</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">فوري</span>
+                  <span class="payment-method-desc">ادفع من أي منفذ فوري أو تطبيق بنكي</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="paypal" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#0070ba">💙</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">PayPal</span>
+                  <span class="payment-method-desc">الدفع الآمن عالمياً عبر باي بال</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="card" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#1a1a2e">💳</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">فيزا / ماستركارد</span>
+                  <span class="payment-method-desc">بطاقات بنكية عبر بوابة دفع آمنة</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <!-- Donor Info -->
+          <fieldset style="margin-top: var(--space-xl);">
+            <legend class="form-label">معلوماتك (اختياري)</legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="donor_name">الاسم</label>
+                <input type="text" id="donor_name" name="donor_name" class="form-input" placeholder="سيظهر في قائمة الداعمين">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="donor_email">الإيميل</label>
+                <input type="email" id="donor_email" name="donor_email" class="form-input" placeholder="لإرسال الإيصال">
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="donor_message">رسالة دعم</label>
+              <textarea id="donor_message" name="message" class="form-textarea" rows="3" placeholder="كلمتك تهمنا..."></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="donor_anonymous" name="anonymous" class="form-check-input">
+              <span class="form-check-mark"></span>
+              <label class="form-check-label" for="donor_anonymous">تبرع مجهول (لا يظهر الاسم)</label>
+            </div>
+          </fieldset>
+
+          <!-- Submit -->
+          <div style="margin-top: var(--space-xl); text-align: center;">
+            <button type="submit" class="btn btn-success btn-lg btn-full" style="max-width: 300px;">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s8-9 8-9"/><path d="M12 21s-8-9-8-9"/><path d="M12 21v-8"/><path d="M12 13v8"/></svg>
+              إتمام التبرع
+            </button>
+            <p style="margin-top: var(--space-sm); font-size: 0.8125rem; color: var(--text-muted);">
+              بإتمام التبرع، أنت توافق على <a href="#" style="color: var(--accent-primary);">شروط الخدمة</a> و <a href="#" style="color: var(--accent-primary);">سياسة الخصوصية</a>
+            </p>
+          </div>
+        </form>
+
+        <!-- Top Donors -->
+        <div class="reveal" style="margin-top: var(--space-3xl);">
+          <h3 style="text-align: center; margin-bottom: var(--space-lg);">أحدث الداعمين ❤️</h3>
+          <div class="grid grid-5" style="max-width: 800px; margin: 0 auto;">
+            <div class="text-center p-4">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent-primary),var(--accent-purple));display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-sm);font-size:1.5rem;">💎</div>
+              <div style="font-weight:600;">أحمد م.</div>
+              <div style="font-size:0.875rem;color:var(--text-muted);">100 ج.م</div>
+            </div>
+            <div class="text-center p-4">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--accent-secondary),var(--accent-primary));display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-sm);font-size:1.5rem;">🎮</div>
+              <div style="font-weight:600;">سارة ع.</div>
+              <div style="font-size:0.875rem;color:var(--text-muted);">50 ج.م</div>
+            </div>
+            <div class="text-center p-4">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--warning),var(--accent-tertiary));display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-sm);font-size:1.5rem;">☕</div>
+              <div style="font-weight:600;">مجهول</div>
+              <div style="font-size:0.875rem;color:var(--text-muted);">25 ج.م</div>
+            </div>
+            <div class="text-center p-4">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,#5865f2,#a855f7);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-sm);font-size:1.5rem;">⚡</div>
+              <div style="font-weight:600;">محمد ح.</div>
+              <div style="font-size:0.875rem;color:var(--text-muted);">75 ج.م</div>
+            </div>
+            <div class="text-center p-4">
+              <div style="width:60px;height:60px;border-radius:50%;background:linear-gradient(135deg,var(--error),#ff6b35);display:flex;align-items:center;justify-content:center;margin:0 auto var(--space-sm);font-size:1.5rem;">❤️</div>
+              <div style="font-weight:600;">فاطمة ك.</div>
+              <div style="font-size:0.875rem;color:var(--text-muted);">200 ج.م</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="section" style="background: linear-gradient(135deg, var(--bg-tertiary), var(--bg-card)); border-top: 1px solid var(--border-primary); border-bottom: 1px solid var(--border-primary);">
+      <div class="container text-center">
+        <h2 class="reveal" style="margin-bottom: var(--space-md);">جاهز للبدء؟</h2>
+        <p class="reveal" style="color: var(--text-secondary); max-width: 600px; margin: 0 auto var(--space-xl);">انضم لآلاف اللاعبين الذين يثقون بـ Winter Gaming. شحن فوري، أسعار منافسة، دعم 24/7.</p>
+        <div class="reveal" style="display: flex; flex-wrap: wrap; gap: var(--space-md); justify-content: center;">
+          <a href="#topup" class="btn btn-primary btn-lg">شحن الآن</a>
+          <a href="https://discord.com/invite/3PD8UGx4Ak" target="_blank" rel="noopener" class="btn btn-secondary btn-lg">انضم للديسكورد</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer" role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Brand -->
+        <div class="footer-brand">
+          <a href="#" class="footer-logo logo" aria-label="Winter Gaming - الرئيسية">
+            <span class="logo-icon">❄️</span>
+            <span class="logo-text">Winter Gaming</span>
+          </a>
+          <p class="footer-tagline">منصتك الموثوقة لشحن الألعاب والبطاقات الرقمية في مصر والوطن العربي. سرعة، أمان، وأسعار لا تقبل المنافسة.</p>
+          <div class="footer-social">
+            <a href="https://discord.com/invite/3PD8UGx4Ak" target="_blank" rel="noopener" aria-label="ديسكورد"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.791 19.791 0 00-4.885-1.515.074.074 0 00-.079.037c-.21.375-.442.778-.693 1.206a17.2 17.2 0 00-5.313 0 12.57 12.57 0 00-.694-1.206.077.077 0 00-.079-.037A19.736 19.736 0 003.675 4.37a.07.07 0 00-.032.027C.533 9.046-.32 13.58.099 18.057a.083.083 0 00.031.057 19.9 19.9 0 005.992 3.03.077.077 0 00.084-.028 14.09 14.09 0 001.226-1.994.076.076 0 00-.041-.106 13.107 13.107 0 01-1.872-6.504.077.077 0 01.013-.123 10.2 10.2 0 01.912-.667.076.076 0 01.079.037c.672.607 1.676.91 2.53.91s1.858-.303 2.53-.91a.077.077 0 01.079-.037c.646.36 1.412.667 2.193.667a10.8 10.8 0 001.054-.89.07.07 0 00-.033-.12 10.8 10.8 0 00.054-.976.077.077 0 01.014-.124c1.183-1.536 2.097-3.516 2.719-5.843a.066.066 0 00-.031-.056 18.84 18.84 0 00.108-.564.07.07 0 00-.032-.028zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.419-2.157 2.419zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.419-2.157 2.419z"/></svg></a>
+            <a href="https://www.tiktok.com/@winter_gaming0" target="_blank" rel="noopener" aria-label="تيك توك"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12.5 0c2.8 0 3.2.1 3.7.2.5 0 .8.2 1.2.4.8.4 1.2.9 1.4 1.6.4 1.3.4 2.2.4 3.6 0 3.5-.1 4.6-.4 5.2-.3.6-.9 1.1-1.6 1.4-1.2.5-2.7.6-4.4.6H14v4h4.7c-.2 1.4-.8 2.7-1.7 3.8-1.1 1.3-2.6 2.2-4.3 2.2-2.5 0-4.3-1.1-5.3-2.8-.4-.7-.6-1.5-.6-2.4 0-2.5.2-4.4.7-5.7C3.5 7.5 3.2 6.5 3 5.7c-.3-1.2-.4-2.3-.4-3.6 0-3.6.2-5.6 1.2-7.1C5 0 6 0 7.7 0h4.8zm-.3 4.3v4h-4.3V4.3h4.3zm0 10.3c1.8 0 2.4-1 2.4-2.4v-3.1h2.9l.3-4h-3.2v-1.8c0-1-.4-2.2-2.5-2.2-1.8 0-3 .7-3 2.8v2.8H9.2v4h3zm8.4-10.3v4h-4.3v-4h4.3z"/></svg></a>
+            <a href="https://www.instagram.com/winter_gaming0?psln=ZGJmN3dranNhbzI4" target="_blank" rel="noopener" aria-label="انستغرام"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C15.332 23.986 15.741 24 19 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.332.014 14.923 0 12 0zm0 5.838a6.162 6.162 0 110 12.324 6.162 6.162 0 010-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.88z"/></svg></a>
+            <a href="https://www.youtube.com/@winter_gaming0" target="_blank" rel="noopener" aria-label="يوتيوب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg></a>
+            <a href="https://kick.com/wintergaming0" target="_blank" rel="noopener" aria-label="كيك"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-13c-.83 0-1.5.67-1.5 1.5s.67 1.5 1.5 1.5 1.5-.67 1.5-1.5-.67-1.5-1.5-1.5z"/></svg></a>
+            <a href="https://www.whatsapp.com/channel/0029VbDgfinLSmbWKSHB8x3K" target="_blank" rel="noopener" aria-label="قناة الواتساب"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.15-.172.2-.296.3-.495.099-.198.05-.371-.025-.52-.075-.148-.669-1.611-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-1.21 1.14-2.508 3.405-3.075 3.86-.373.309-.645.436-.814.496-.36.129-1.28.133-1.406.133-.127 0-.25-.02-.362-.11-.25-.13-.65-.42-.92-.61-.35-.27-.59-.53-.78-.72-.19-.19-.36-.37-.45-.58-.09-.2-.09-.39-.09-.58 0-.19.08-.37.19-.53.21-.2.98-.8.98-1.95 0-.99-.83-1.59-1.62-2.23-.26-.21-.5-.37-.73-.51-.24-.14-.51-.26-.81-.29-.3-.03-.61-.04-.91-.04-.3 0-.6.01-.89.04-.3.03-.57.16-.8.36-.3.25-.76.85-1.13 1.48-.36.63-.58 1.26-.58 1.94 0 .57.13 1.11.38 1.57.25.46.7 1.06 1.32 1.78.63.72 1.13 1.33 1.43 1.72.46.6 1.16 1.53 1.58 2.24.21.44.3.88.4 1.3.09.4.08.87-.02 1.3-.1.43-.3.77-.63 1.04-.25.21-.54.37-.9.45-.36.08-.74.1-1.13.07-.76-.06-1.22-.25-1.8-.64-.3-.2-.56-.41-.81-.55-.31-.16-.63-.3-.93-.42-.58-.24-1.14-.58-1.64-1.07-.25-.25-.46-.51-.64-.79-.18-.28-.32-.57-.44-.88-.12-.3-.21-.6-.27-.9-.06-.3-.05-.59.04-.85.09-.26.31-.53.67-.8.36-.27.75-.52 1.15-.75.43-.23.85-.44 1.27-.64.43-.2.84-.4 1.25-.58.41-.18.81-.35 1.2-.5.4-.15.78-.28 1.15-.39.38-.12.74-.23 1.08-.31.34-.08.67-.14.94-.18.28-.04.54-.06.78-.06.25 0 .51.02.75.06.24.03.48.08.7.15.22.07.43.15.6.28.17.13.33.27.47.43.14.16.27.33.38.52.11.19.2.4.26.62.06.22.09.45.1.68.01.23-.03.45-.12.66-.09.21-.21.41-.36.58-.15.17-.32.33-.5.49-.18.16-.36.31-.54.46-.18.15-.35.29-.51.42-.18.15-.35.29-.51.42-.16.13-.31.25-.45.36-.14.11-.27.21-.38.3-.11.09-.21.17-.3.24-.09.07-.17.13-.24.18-.07.05-.13.09-.18.12-.05.03-.09.05-.12.06-.03.01-.05.01-.07.01h-.01z"/></svg></a>
+            <a href="https://tikalert-eg.com/WinterGaming" target="_blank" rel="noopener" aria-label="صفحة الدعم"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg></a>
+          </div>
+        </div>
+
+        <!-- Links -->
+        <nav aria-label="روابط سريعة">
+          <h4 class="footer-title">روابط سريعة</h4>
+          <ul class="footer-links">
+            <li><a href="#topup">خدمات الشحن</a></li>
+            <li><a href="#content">محتوانا</a></li>
+            <li><a href="#social">مجتمعنا</a></li>
+            <li><a href="#donate">ادعمنا</a></li>
+            <li><a href="admin.html">لوحة التحكم</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="الألعاب المدعومة">
+          <h4 class="footer-title">الألعاب المدعومة</h4>
+          <ul class="footer-links">
+            <li><a href="#topup">PUBG Mobile UC</a></li>
+            <li><a href="#topup">Free Fire Diamonds</a></li>
+            <li><a href="#topup">Call of Duty CP</a></li>
+            <li><a href="#topup">Roblox Robux</a></li>
+            <li><a href="#topup">بطاقات هدايا</a></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="طرق الدفع">
+          <h4 class="footer-title">طرق الدفع</h4>
+          <ul class="footer-links">
+            <li><a href="#donate">فودافون كاش</a></li>
+            <li><a href="#donate">فوري</a></li>
+            <li><a href="#donate">إنستاباي</a></li>
+            <li><a href="#donate">PayPal</a></li>
+            <li><a href="#donate">فيزا / ماستركارد</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="footer-bottom">
+        <p class="footer-copyright">&copy; 2024 Winter Gaming. جميع الحقوق محفوظة.</p>
+        <div class="footer-legal">
+          <a href="#">سياسة الخصوصية</a>
+          <a href="#">شروط الاستخدام</a>
+          <a href="#">سياسة الاسترداد</a>
+          <a href="#">اتصل بنا</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Order Modal -->
+  <div class="modal-overlay" id="order-modal" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+    <div class="modal">
+      <header class="modal-header">
+        <h3 class="modal-title" id="order-modal-title">تأكيد طلب الشحن</h3>
+        <button class="modal-close" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <div class="order-summary">
+          <div class="order-summary-row">
+            <span class="order-product-icon" style="font-size:1.5rem;">🎮</span>
+            <span class="order-product-name">PUBG Mobile - 325 UC</span>
+          </div>
+          <div class="order-summary-row">
+            <span>الكمية:</span>
+            <span class="order-product-denom">325 UC</span>
+          </div>
+          <div class="order-summary-row total">
+            <span>الإجمالي:</span>
+            <span class="order-price">165 ج.م</span>
+          </div>
+        </div>
+
+        <form id="order-form" novalidate>
+          <fieldset>
+            <legend class="form-label">معلومات العميل <span class="required">*</span></legend>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="customer_name">الاسم الكامل <span class="required">*</span></label>
+                <input type="text" id="customer_name" name="customer_name" class="form-input" required placeholder="أحمد محمد علي">
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="customer_phone">رقم الهاتف <span class="required">*</span></label>
+                <input type="tel" id="customer_phone" name="customer_phone" class="form-input" required placeholder="01055080486">
+                <div class="form-error"></div>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer_email">الإيميل</label>
+              <input type="email" id="customer_email" name="customer_email" class="form-input" placeholder="ahmed@example.com">
+              <div class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="game_id">معرف اللعبة / يوزر نيم <span class="required">*</span></label>
+              <input type="text" id="game_id" name="game_id" class="form-input" required placeholder="مثال: 123456789 أو UserName#1234">
+              <div class="form-error"></div>
+            </div>
+          </fieldset>
+
+          <fieldset style="margin-top: var(--space-lg);">
+            <legend class="form-label">طريقة الدفع <span class="required">*</span></legend>
+            <div class="payment-methods">
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="vodafone_cash" class="payment-method-input" checked>
+                <span class="payment-method-icon" style="color:#e81f2d">📱</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">فودافون كاش</span>
+                  <span class="payment-method-desc">تحويل فوري من تطبيق فودافون كاش</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="instapay" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#007bff">⚡</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">إنستاباي</span>
+                  <span class="payment-method-desc">تحويل بنكي فوري عبر إنستاباي</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="fawry" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#ff6b00">🏪</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">فوري</span>
+                  <span class="payment-method-desc">ادفع من أي منفذ فوري أو تطبيق بنكي</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="paypal" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#0070ba">💙</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">PayPal</span>
+                  <span class="payment-method-desc">الدفع الآمن عالمياً عبر باي بال</span>
+                </div>
+              </label>
+              <label class="payment-method-label">
+                <input type="radio" name="payment_method" value="card" class="payment-method-input">
+                <span class="payment-method-icon" style="color:#1a1a2e">💳</span>
+                <div class="payment-method-info">
+                  <span class="payment-method-name">فيزا / ماستركارد</span>
+                  <span class="payment-method-desc">بطاقات بنكية عبر بوابة دفع آمنة</span>
+                </div>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="form-group" style="margin-top: var(--space-lg);">
+            <label class="form-label" for="order_notes">ملاحظات إضافية</label>
+            <textarea id="order_notes" name="notes" class="form-textarea" rows="3" placeholder="أي تعليمات خاصة بالطلب..."></textarea>
+          </div>
+
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="UI.closeModal('order-modal')">إلغاء</button>
+            <button type="submit" class="btn btn-primary">تأكيد الطلب</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Modal (Admin) -->
+  <div class="modal-overlay" id="content-modal" role="dialog" aria-modal="true" aria-labelledby="content-modal-title">
+    <div class="modal" style="max-width: 600px;">
+      <header class="modal-header">
+        <h3 class="modal-title" id="content-modal-title">إضافة محتوى</h3>
+        <button class="modal-close" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      </header>
+      <div class="modal-body">
+        <form id="content-modal-form" class="admin-content-form" data-content-type="video" novalidate>
+          <!-- Dynamic content loaded by Admin.openContentModal() -->
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" onclick="UI.closeModal('content-modal')">إلغاء</button>
+        <button type="submit" form="content-modal-form" class="btn btn-primary">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-overlay" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-modal-title">
+    <div class="modal" style="max-width: 440px;">
+      <button class="modal-close" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="modal-body">
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">تسجيل الدخول</button>
+          <button class="auth-tab" data-tab="register">إنشاء حساب</button>
+        </div>
+        
+        <!-- Login Form -->
+        <form id="login-form" class="auth-form active" data-tab="login" novalidate>
+          <h3 id="login-modal-title" class="modal-title" style="margin-bottom: var(--space-xs);">أهلاً بعودتك!</h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">ادخل حسابك للوصول لطلباتك ومتابعة الشحن</p>
+          
+          <div class="form-group">
+            <label class="form-label" for="login_email">البريد الإلكتروني <span class="required">*</span></label>
+            <input type="email" id="login_email" name="email" class="form-input" required autocomplete="email" placeholder="email@example.com">
+            <div class="form-error"></div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="login_password">كلمة المرور <span class="required">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" id="login_password" name="password" class="form-input" required autocomplete="current-password" placeholder="••••••••">
+              <button type="button" class="password-toggle" aria-label="إظهار/إخفاء كلمة المرور">
+                <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-4.42 0-7.99-3.6-7.99-7.99a10.07 10.07 0 013.94-6.06"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <div class="form-error"></div>
+          </div>
+          
+          <div class="form-row" style="align-items: center;">
+            <div class="form-check" style="margin: 0;">
+              <input type="checkbox" id="login_remember" name="remember" class="form-check-input">
+              <span class="form-check-mark"></span>
+              <label class="form-check-label" for="login_remember">تذكرني</label>
+            </div>
+            <a href="#" class="forgot-password" id="forgot-password-link">نسيت كلمة المرور؟</a>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: var(--space-md);">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 012 2v14a2 2 0 01-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+            تسجيل الدخول
+          </button>
+          
+          <p class="auth-switch" style="margin-top: var(--space-lg); text-align: center; color: var(--text-secondary);">
+            لا تملك حساب؟ <button type="button" class="auth-switch-btn" data-tab="register">إنشاء حساب جديد</button>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="auth-form" data-tab="register" novalidate>
+          <h3 class="modal-title" style="margin-bottom: var(--space-xs);">انضم لـ Winter Gaming</h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">أنشئ حسابك لتتبع طلباتك وحفظ بياناتك</p>
+          
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="register_firstname">الاسم الأول <span class="required">*</span></label>
+              <input type="text" id="register_firstname" name="firstName" class="form-input" required placeholder="أحمد">
+              <div class="form-error"></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="register_lastname">الاسم الأخير <span class="required">*</span></label>
+              <input type="text" id="register_lastname" name="lastName" class="form-input" required placeholder="محمد">
+              <div class="form-error"></div>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="register_email">البريد الإلكتروني <span class="required">*</span></label>
+            <input type="email" id="register_email" name="email" class="form-input" required autocomplete="email" placeholder="email@example.com">
+            <div class="form-error"></div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="register_phone">رقم الهاتف <span class="required">*</span></label>
+            <input type="tel" id="register_phone" name="phone" class="form-input" required autocomplete="tel" placeholder="01012345678" pattern="^01[0-25]\\d{8}$">
+            <div class="form-error"></div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="register_password">كلمة المرور <span class="required">*</span></label>
+            <div class="password-input-wrapper">
+              <input type="password" id="register_password" name="password" class="form-input" required autocomplete="new-password" placeholder="••••••••" minlength="8">
+              <button type="button" class="password-toggle" aria-label="إظهار/إخفاء كلمة المرور">
+                <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-4.42 0-7.99-3.6-7.99-7.99a10.07 10.07 0 013.94-6.06"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+              </button>
+            </div>
+            <div class="form-error"></div>
+            <div class="password-strength" id="password-strength">
+              <div class="strength-bar"><div class="strength-fill"></div></div>
+              <span class="strength-text">قوة كلمة المرور: ضعيفة</span>
+            </div>
+          </div>
+          
+          <div class="form-group">
+            <label class="form-label" for="register_confirm">تأكيد كلمة المرور <span class="required">*</span></label>
+            <input type="password" id="register_confirm" name="confirmPassword" class="form-input" required autocomplete="new-password" placeholder="••••••••">
+            <div class="form-error"></div>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="register_terms" name="terms" class="form-check-input" required>
+            <span class="form-check-mark"></span>
+            <label class="form-check-label" for="register_terms">أوافق على <a href="#" class="text-accent">شروط الخدمة</a> و <a href="#" class="text-accent">سياسة الخصوصية</a></label>
+          </div>
+          
+          <div class="form-check">
+            <input type="checkbox" id="register_newsletter" name="newsletter" class="form-check-input">
+            <span class="form-check-mark"></span>
+            <label class="form-check-label" for="register_newsletter">أريد استلام العروض والأخبار عبر الإيميل</label>
+          </div>
+          
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: var(--space-md);">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/></svg>
+            إنشاء الحساب
+          </button>
+          
+          <p class="auth-switch" style="margin-top: var(--space-lg); text-align: center; color: var(--text-secondary);">
+            لديك حساب بالفعل؟ <button type="button" class="auth-switch-btn" data-tab="login">تسجيل الدخول</button>
+          </p>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Forgot Password Modal -->
+  <div class="modal-overlay" id="forgot-password-modal" role="dialog" aria-modal="true" aria-labelledby="forgot-title">
+    <div class="modal" style="max-width: 440px;">
+      <button class="modal-close" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+      <div class="modal-body" style="text-align: center;">
+        <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--accent-primary), var(--accent-purple)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-lg); font-size: 1.5rem;">🔐</div>
+        <h3 id="forgot-title" class="modal-title" style="margin-bottom: var(--space-xs);">استعادة كلمة المرور</h3>
+        <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">أدخل بريدك الإلكتروني وسنرسل لك رابط لإعادة تعيين كلمة المرور</p>
+        
+        <form id="forgot-password-form" novalidate>
+          <div class="form-group" style="text-align: right;">
+            <label class="form-label" for="forgot_email">البريد الإلكتروني <span class="required">*</span></label>
+            <input type="email" id="forgot_email" name="email" class="form-input" required autocomplete="email" placeholder="email@example.com">
+            <div class="form-error"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-full btn-lg" style="margin-top: var(--space-md);">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,16 2,6"/></svg>
+            إرسال رابط الاستعادة
+          </button>
+        </form>
+        
+        <p style="margin-top: var(--space-lg); color: var(--text-secondary); font-size: 0.875rem;">تذكرت كلمة المرور؟ <button type="button" class="text-accent" onclick="UI.openModal('login-modal'); UI.closeModal('forgot-password-modal');">تسجيل الدخول</button></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- User Dashboard Section -->
+  <section class="section" id="orders" aria-labelledby="orders-title" style="display: none;">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2 class="section-title" id="orders-title">طلباتي</h2>
+        <p class="section-subtitle">تتبع حالة طلباتك وتاريخ الشحن</p>
+      </header>
+      
+      <div class="orders-tabs reveal">
+        <button class="tab-btn active" data-order-tab="all">الكل</button>
+        <button class="tab-btn" data-order-tab="pending">قيد المراجعة</button>
+        <button class="tab-btn" data-order-tab="processing">قيد التنفيذ</button>
+        <button class="tab-btn" data-order-tab="completed">مكتملة</button>
+        <button class="tab-btn" data-order-tab="cancelled">ملغية</button>
+      </div>
+      
+      <div class="orders-table-container reveal">
+        <table class="orders-table" role="table">
+          <thead>
+            <tr>
+              <th>رقم الطلب</th>
+              <th>المنتج</th>
+              <th>المبلغ</th>
+              <th>الحالة</th>
+              <th>طريقة الدفع</th>
+              <th>التاريخ</th>
+              <th>إجراءات</th>
+            </tr>
+          </thead>
+          <tbody id="user-orders-body">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+        <div class="empty-orders" id="empty-orders" style="display: none; text-align: center; padding: var(--space-3xl);">
+          <svg width="80" height="80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" style="margin: 0 auto var(--space-lg); color: var(--text-muted);"><path d="M6 2L3 6v14a2 2 0 002 2h14a2 2 0 002-2V6l-3-4z"/></svg>
+          <h3 style="margin-bottom: var(--space-sm);">لا توجد طلبات بعد</h3>
+          <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">ابدأ رحلتك مع Winter Gaming واطلب أول شحن</p>
+          <a href="#topup" class="btn btn-primary">شحن الآن</a>
+        </div>
+      </div>
+      
+      <!-- Order Detail Modal -->
+      <div class="modal-overlay" id="user-order-detail-modal" role="dialog" aria-modal="true" aria-labelledby="user-order-detail-title">
+        <div class="modal" style="max-width: 600px;">
+          <header class="modal-header">
+            <h3 class="modal-title" id="user-order-detail-title">تفاصيل الطلب</h3>
+            <button class="modal-close" aria-label="إغلاق"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
+          </header>
+          <div class="modal-body">
+            <div id="user-order-detail-content"></div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" onclick="UI.closeModal('user-order-detail-modal')">إغلاق</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Profile Section -->
+  <section class="section" id="profile" aria-labelledby="profile-title" style="display: none;">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2 class="section-title" id="profile-title">ملفي الشخصي</h2>
+        <p class="section-subtitle">إدارة بياناتك الشخصية ومعلومات الحساب</p>
+      </header>
+      
+      <div class="grid grid-2" style="gap: var(--space-xl);">
+        <!-- Profile Info -->
+        <div class="card reveal">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">معلومات الحساب</h3>
+          </div>
+          <div class="card-body">
+            <form id="profile-form" novalidate>
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label" for="profile_firstname">الاسم الأول <span class="required">*</span></label>
+                  <input type="text" id="profile_firstname" name="firstName" class="form-input" required>
+                  <div class="form-error"></div>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="profile_lastname">الاسم الأخير <span class="required">*</span></label>
+                  <input type="text" id="profile_lastname" name="lastName" class="form-input" required>
+                  <div class="form-error"></div>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profile_email">البريد الإلكتروني <span class="required">*</span></label>
+                <input type="email" id="profile_email" name="email" class="form-input" required autocomplete="email">
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="profile_phone">رقم الهاتف <span class="required">*</span></label>
+                <input type="tel" id="profile_phone" name="phone" class="form-input" required autocomplete="tel" pattern="^01[0-25]\\d{8}$">
+                <div class="form-error"></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">حفظ التغييرات</button>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Saved Game IDs -->
+        <div class="card reveal">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">معرفات الألعاب المحفوظة</h3>
+          </div>
+          <div class="card-body">
+            <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">احفظ معرفات ألعابك لتسريع عملية الطلب</p>
+            <div id="saved-game-ids" style="margin-bottom: var(--space-lg);"></div>
+            <button type="button" class="btn btn-secondary btn-full" id="add-game-id-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              إضافة معرف لعبة
+            </button>
+          </div>
+        </div>
+        
+        <!-- Change Password -->
+        <div class="card reveal" style="grid-column: 1 / -1;">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">تغيير كلمة المرور</h3>
+          </div>
+          <div class="card-body">
+            <form id="change-password-form" novalidate>
+              <div class="form-group">
+                <label class="form-label" for="current_password">كلمة المرور الحالية <span class="required">*</span></label>
+                <div class="password-input-wrapper">
+                  <input type="password" id="current_password" name="currentPassword" class="form-input" required autocomplete="current-password">
+                  <button type="button" class="password-toggle" aria-label="إظهار/إخفاء">
+                    <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-4.42 0-7.99-3.6-7.99-7.99a10.07 10.07 0 013.94-6.06"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+                <div class="form-error"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="new_password">كلمة المرور الجديدة <span class="required">*</span></label>
+                <div class="password-input-wrapper">
+                  <input type="password" id="new_password" name="newPassword" class="form-input" required autocomplete="new-password" minlength="8">
+                  <button type="button" class="password-toggle" aria-label="إظهار/إخفاء">
+                    <svg class="eye-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    <svg class="eye-closed" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0112 20c-4.42 0-7.99-3.6-7.99-7.99a10.07 10.07 0 013.94-6.06"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                  </button>
+                </div>
+                <div class="form-error"></div>
+                <div class="password-strength" id="profile-password-strength">
+                  <div class="strength-bar"><div class="strength-fill"></div></div>
+                  <span class="strength-text">قوة كلمة المرور: ضعيفة</span>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="confirm_new_password">تأكيد كلمة المرور الجديدة <span class="required">*</span></label>
+                <input type="password" id="confirm_new_password" name="confirmNewPassword" class="form-input" required autocomplete="new-password">
+                <div class="form-error"></div>
+              </div>
+              <button type="submit" class="btn btn-primary btn-full">تغيير كلمة المرور</button>
+            </form>
+          </div>
+        </div>
+        
+        <!-- Danger Zone -->
+        <div class="card reveal" style="grid-column: 1 / -1; border-color: var(--error);">
+          <div class="card-header" style="border-color: var(--error);">
+            <h3 style="font-family: var(--font-display); color: var(--error);">منطقة الخطر</h3>
+          </div>
+          <div class="card-body">
+            <p style="color: var(--text-secondary); margin-bottom: var(--space-lg);">إجراءات لا يمكن التراجع عنها</p>
+            <button type="button" class="btn btn-error btn-full" id="delete-account-btn">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></svg>
+              حذف الحساب نهائياً
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Settings Section -->
+  <section class="section" id="settings" aria-labelledby="settings-title" style="display: none;">
+    <div class="container">
+      <header class="section-header reveal">
+        <h2 class="section-title" id="settings-title">الإعدادات</h2>
+        <p class="section-subtitle">تخصيص تجربتك مع Winter Gaming</p>
+      </header>
+      
+      <div class="grid grid-2" style="gap: var(--space-xl);">
+        <div class="card reveal">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">الإشعارات</h3>
+          </div>
+          <div class="card-body">
+            <div class="settings-list" id="notification-settings">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">الخصوصية والأمان</h3>
+          </div>
+          <div class="card-body">
+            <div class="settings-list" id="privacy-settings">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">التفضيلات</h3>
+          </div>
+          <div class="card-body">
+            <div class="settings-list" id="preference-settings">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+        
+        <div class="card reveal">
+          <div class="card-header">
+            <h3 style="font-family: var(--font-display);">اللغة والمنطقة</h3>
+          </div>
+          <div class="card-body">
+            <div class="form-group">
+              <label class="form-label">اللغة</label>
+              <select class="form-select" id="language-select">
+                <option value="ar" selected>العربية</option>
+                <option value="en">English</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label">العملة</label>
+              <select class="form-select" id="currency-select">
+                <option value="EGP" selected>جنيه مصري (ج.م)</option>
+                <option value="USD">دولار أمريكي ($)</option>
+                <option value="SAR">ريال سعودي</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Initialize service card buttons
+    document.addEventListener('DOMContentLoaded', () => {
+      $$('.service-btn[data-game]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          const game = btn.dataset.game;
+          const categoryBtn = document.querySelector(`.category-btn[data-category="${game}"]`);
+          if (categoryBtn) {
+            categoryBtn.click();
+            document.getElementById('topup')?.scrollIntoView({ behavior: 'smooth' });
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
